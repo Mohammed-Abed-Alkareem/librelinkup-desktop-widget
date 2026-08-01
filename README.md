@@ -82,6 +82,8 @@ The compiled single-file executable will be saved in your project root as `Libre
 
 ---
 
-## 📄 License
+## 📄 License & Attribution
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** with attribution to **Mohammed Abed Alkareem**.
+
+Anyone is free to use, modify, edit, distribute, and build upon this software, provided that the original copyright notice and author attribution (**Mohammed Abed Alkareem**) are preserved in all copies or derivative works. See the [LICENSE](LICENSE) file for full details.
