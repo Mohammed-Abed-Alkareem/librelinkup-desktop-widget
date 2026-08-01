@@ -54,8 +54,9 @@ class SettingsDialog(QDialog):
     def __init__(self, parent=None, email="", password="", remember=True):
         super().__init__(parent)
         self.setWindowTitle("LibreLinkUp Settings")
-        if os.path.exists("icon.png"):
-            self.setWindowIcon(QIcon("icon.png"))
+        icon = get_app_icon()
+        if icon and not icon.isNull():
+            self.setWindowIcon(icon)
         self.setFixedWidth(330)
         self.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.WindowCloseButtonHint)
         self.setStyleSheet("""
@@ -248,8 +249,49 @@ def create_vector_icon(name: str, color_str: str = "#58A6FF", size: int = 24) ->
         painter.drawLine(QPointF(s * 0.36, s * 0.36), QPointF(s * 0.64, s * 0.64))
         painter.drawLine(QPointF(s * 0.64, s * 0.36), QPointF(s * 0.36, s * 0.64))
 
+    elif name == "drop":
+        path = QPainterPath()
+        path.moveTo(s * 0.5, s * 0.15)
+        path.cubicTo(s * 0.25, s * 0.5, s * 0.25, s * 0.75, s * 0.5, s * 0.85)
+        path.cubicTo(s * 0.75, s * 0.75, s * 0.75, s * 0.5, s * 0.5, s * 0.15)
+        painter.setBrush(QBrush(color))
+        painter.drawPath(path)
+
     painter.end()
     return QIcon(pixmap)
+
+
+def get_resource_path(relative_path: str) -> str:
+    """Get absolute path to resource, works for dev mode and Nuitka standalone binary."""
+    if hasattr(sys, '_MEIPASS'):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    
+    candidate = os.path.join(base_path, relative_path)
+    if os.path.exists(candidate):
+        return candidate
+
+    exe_dir = os.path.dirname(os.path.abspath(sys.argv[0]))
+    candidate = os.path.join(exe_dir, relative_path)
+    if os.path.exists(candidate):
+        return candidate
+
+    if os.path.exists(relative_path):
+        return os.path.abspath(relative_path)
+        
+    return relative_path
+
+
+def get_app_icon() -> QIcon:
+    """Returns QIcon using icon.ico or icon.png, fallback to generated vector drop icon."""
+    for filename in ["icon.ico", "icon.png"]:
+        path = get_resource_path(filename)
+        if os.path.exists(path):
+            icon = QIcon(path)
+            if not icon.isNull():
+                return icon
+    return create_vector_icon("drop", "#00E676", 32)
 
 
 def generate_tray_icon_pixmap(val_str: str, color_hex: str) -> QIcon:
@@ -839,17 +881,26 @@ class GlucoseWidget(QWidget):
 
 
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("LibreLinkUp.GlucoseWidget.1.0")
+        except Exception:
+            pass
+
     app = QApplication(sys.argv)
     app.setOrganizationName("LibreLinkUp")
     app.setApplicationName("GlucoseWidget")
-    if os.path.exists("icon.png"):
-        app.setWindowIcon(QIcon("icon.png"))
+    
+    app_icon = get_app_icon()
+    if app_icon and not app_icon.isNull():
+        app.setWindowIcon(app_icon)
     
     # Don't quit when widget window is closed/hidden to system tray
     app.setQuitOnLastWindowClosed(False)
     
     widget = GlucoseWidget()
-    if os.path.exists("icon.png"):
-        widget.setWindowIcon(QIcon("icon.png"))
+    if app_icon and not app_icon.isNull():
+        widget.setWindowIcon(app_icon)
     widget.show()
     sys.exit(app.exec())

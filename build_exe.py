@@ -18,10 +18,15 @@ def build():
 
     # 2. Check icon file
     icon_path = os.path.abspath("icon.ico")
+    png_path = os.path.abspath("icon.png")
     icon_flag = []
     if os.path.exists(icon_path):
-        icon_flag = [f"--windows-icon-from-ico={icon_path}"]
-        print(f"[✔] Found icon file: {icon_path}")
+        icon_flag.append(f"--windows-icon-from-ico={icon_path}")
+        icon_flag.append(f"--include-data-files={icon_path}=icon.ico")
+        print(f"[✔] Found icon.ico file: {icon_path}")
+    if os.path.exists(png_path):
+        icon_flag.append(f"--include-data-files={png_path}=icon.png")
+        print(f"[✔] Found icon.png file: {png_path}")
 
     # 3. Nuitka build flags
     cmd = [
@@ -32,10 +37,11 @@ def build():
         "--windows-console-mode=disable",
         "--include-package=pylibrelinkup",
         "--product-name=LibreLinkUp Widget",
-    "--file-version=1.0.0",
-    "--product-version=1.0.0",
-    "--file-description=Desktop glucose monitor for LibreLinkUp",
-    "--copyright=Copyright (c) 2026",
+        "--windows-icon-from-ico=icon.ico",
+        "--file-version=1.0.0",
+        "--product-version=1.0.0",
+        "--file-description=Desktop glucose monitor for LibreLinkUp",
+        "--copyright=Copyright (c) 2026",
         "--assume-yes-for-downloads",
         "--output-dir=.",
         "--output-filename=LibreLinkUpWidget.exe",
