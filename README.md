@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icon.png" width="160" height="160" alt="LibreLinkUp Desktop Widget Icon">
+</p>
+
 # 🩸 LibreLinkUp Glucose Desktop Monitor
 
 A sleek, frameless desktop widget and Windows system tray application for real-time Continuous Glucose Monitoring (CGM) via **LibreLinkUp**. 

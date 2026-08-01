@@ -1,4 +1,5 @@
 import sys
+import os
 import logging
 from datetime import datetime
 from PyQt6.QtWidgets import (
@@ -53,6 +54,8 @@ class SettingsDialog(QDialog):
     def __init__(self, parent=None, email="", password="", remember=True):
         super().__init__(parent)
         self.setWindowTitle("LibreLinkUp Settings")
+        if os.path.exists("icon.png"):
+            self.setWindowIcon(QIcon("icon.png"))
         self.setFixedWidth(330)
         self.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.WindowCloseButtonHint)
         self.setStyleSheet("""
@@ -839,10 +842,14 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     app.setOrganizationName("LibreLinkUp")
     app.setApplicationName("GlucoseWidget")
+    if os.path.exists("icon.png"):
+        app.setWindowIcon(QIcon("icon.png"))
     
     # Don't quit when widget window is closed/hidden to system tray
     app.setQuitOnLastWindowClosed(False)
     
     widget = GlucoseWidget()
+    if os.path.exists("icon.png"):
+        widget.setWindowIcon(QIcon("icon.png"))
     widget.show()
     sys.exit(app.exec())

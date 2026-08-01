@@ -22,6 +22,7 @@ def build():
         "--onefile",
         "--enable-plugin=pyqt6",
         "--windows-console-mode=disable",
+        "--windows-icon-from-ico=icon.ico",
         "--include-package=pylibrelinkup",
         "--assume-yes-for-downloads",
         "--output-filename=LibreLinkUpWidget.exe",
