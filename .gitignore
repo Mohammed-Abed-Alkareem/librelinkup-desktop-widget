@@ -25,6 +25,10 @@ pip-delete-this-directory.txt
 # Build and distribution tools
 build/
 dist/
+*.build/
+*.dist/
+*.onefile-build/
+*.exe
 downloads/
 wheels/
 
