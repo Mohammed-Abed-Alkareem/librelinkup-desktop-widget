@@ -1,0 +1,4 @@
+PyQt6>=6.4.0
+pylibrelinkup>=0.1.0
+nuitka>=1.5.0
+zstandard>=0.21.0
